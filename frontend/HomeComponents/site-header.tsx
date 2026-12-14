@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Bike, Home, Info, Wrench, Zap } from "lucide-react";
+import { Bike, Home, Info, ShoppingCart, Tag, Wrench, Zap } from "lucide-react";
 import Logo from "./logo";
 import PillNav from "../components/PillNav";
 
@@ -47,6 +47,33 @@ export default function SiteHeader() {
         }}
       />
 
+      <div className="order-5 flex w-full justify-center gap-3 sm:hidden">
+        <a
+          className="font-[family-name:var(--font-inter)] inline-flex min-h-11 items-center gap-2 rounded-full border border-white/80 bg-gradient-to-br from-[#d6ff72] via-[#b0ff1c] to-[#40ff00] px-5 text-base font-semibold text-[#18210e] shadow-[0_8px_20px_rgba(64,255,0,0.24),inset_0_2px_2px_rgba(255,255,255,0.8),inset_0_-2px_3px_rgba(64,150,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(64,255,0,0.32),inset_0_2px_2px_rgba(255,255,255,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40ff00]"
+          href="#vehicles-heading"
+        >
+          <ShoppingCart
+            aria-hidden="true"
+            className="size-4 text-[#29450b] drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]"
+          />
+          <span className="bg-gradient-to-b from-[#47651a] via-[#18210e] to-[#35530b] bg-clip-text text-transparent drop-shadow-[0_1px_0_rgba(255,255,255,0.75)]">
+            Buy
+          </span>
+        </a>
+        <a
+          className="font-[family-name:var(--font-inter)] inline-flex min-h-11 items-center gap-2 rounded-full border border-white/80 bg-gradient-to-br from-[#d6ff72] via-[#b0ff1c] to-[#40ff00] px-5 text-base font-semibold text-[#18210e] shadow-[0_8px_20px_rgba(64,255,0,0.24),inset_0_2px_2px_rgba(255,255,255,0.8),inset_0_-2px_3px_rgba(64,150,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(64,255,0,0.32),inset_0_2px_2px_rgba(255,255,255,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40ff00]"
+          href="#account-actions"
+        >
+          <Tag
+            aria-hidden="true"
+            className="size-4 text-[#29450b] drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]"
+          />
+          <span className="bg-gradient-to-b from-[#47651a] via-[#18210e] to-[#35530b] bg-clip-text text-transparent drop-shadow-[0_1px_0_rgba(255,255,255,0.75)]">
+            Sell
+          </span>
+        </a>
+      </div>
+
       <form
         className="order-3 flex h-11 min-w-full flex-1 items-center rounded-full border border-white/80 bg-slate-200/55 p-1 shadow-[0_4px_16px_rgba(31,41,55,0.1),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition focus-within:shadow-[0_0_0_3px_rgba(100,116,139,0.14)] xl:order-none xl:min-w-0"
         action="/"
@@ -84,7 +111,7 @@ export default function SiteHeader() {
           />
         </label>
         <button
-          className="rounded-full border border-white/70 bg-gradient-to-r from-[#b0ff1c] to-[#40ff00] px-4 py-2 font-[family-name:var(--font-inter)] text-xs font-semibold text-[#18210e] shadow-[0_3px_10px_rgba(64,255,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.55)] transition hover:brightness-95"
+          className="rounded-full cursor-pointer border border-white/70 bg-gradient-to-r from-[#b0ff1c] to-[#40ff00] px-4 py-2 font-[family-name:var(--font-inter)] text-xs font-semibold text-[#18210e] shadow-[0_3px_10px_rgba(64,255,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.55)] transition hover:brightness-95"
           type="submit"
         >
           Search
