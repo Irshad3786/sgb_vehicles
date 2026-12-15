@@ -19,7 +19,7 @@ export default function SiteHeader() {
         className="order-4 w-full justify-center lg:order-1 lg:w-auto xl:order-none data-[collapsed]:absolute data-[collapsed]:left-0 data-[collapsed]:right-0 data-[collapsed]:top-4 data-[collapsed]:z-20 data-[collapsed]:pl-4"
         items={[
           { label: "Home", href: "/", icon: <Home aria-hidden="true" /> },
-          { label: "New EV", href: "#vehicles-heading", icon: <Zap aria-hidden="true" /> },
+          { label: "New EV", href: "#new-ev-heading", icon: <Zap aria-hidden="true" /> },
           { label: "Used Vehicles", href: "#vehicles-heading", icon: <Bike aria-hidden="true" /> },
           { label: "About", href: "#about", icon: <Info aria-hidden="true" /> },
           { label: "Services", href: "#services", icon: <Wrench aria-hidden="true" /> },
@@ -49,14 +49,14 @@ export default function SiteHeader() {
 
       <div className="order-5 flex w-full justify-center gap-3 sm:hidden">
         <a
-          className="font-[family-name:var(--font-inter)] inline-flex min-h-11 items-center gap-2 rounded-full border border-white/80 bg-gradient-to-br from-[#d6ff72] via-[#b0ff1c] to-[#40ff00] px-5 text-base font-semibold text-[#18210e] shadow-[0_8px_20px_rgba(64,255,0,0.24),inset_0_2px_2px_rgba(255,255,255,0.8),inset_0_-2px_3px_rgba(64,150,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(64,255,0,0.32),inset_0_2px_2px_rgba(255,255,255,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40ff00]"
+          className="font-[family-name:var(--font-inter)] inline-flex min-h-11 items-center gap-2 rounded-full border border-white/85 bg-gradient-to-br from-[#E9DBFC] via-[#E9DBFC] to-[#B388EB] px-5 text-base font-semibold text-[#34214f] shadow-[0_8px_20px_rgba(179,136,235,0.28),inset_0_2px_2px_rgba(255,255,255,0.9),inset_0_-2px_3px_rgba(94,58,138,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(179,136,235,0.38),inset_0_2px_2px_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B388EB]"
           href="#vehicles-heading"
         >
           <ShoppingCart
             aria-hidden="true"
-            className="size-4 text-[#29450b] drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]"
+            className="size-4 text-[#5e3a8a] drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]"
           />
-          <span className="bg-gradient-to-b from-[#47651a] via-[#18210e] to-[#35530b] bg-clip-text text-transparent drop-shadow-[0_1px_0_rgba(255,255,255,0.75)]">
+          <span className="bg-gradient-to-b from-[#68468f] via-[#34214f] to-[#4a2d70] bg-clip-text text-transparent drop-shadow-[0_1px_0_rgba(255,255,255,0.75)]">
             Buy
           </span>
         </a>
@@ -123,7 +123,7 @@ export default function SiteHeader() {
         id="account-actions"
       >
         <a
-          className="font-nunito flex items-center gap-1 rounded-full px-0.5 py-1 text-xs font-normal text-[#242424] sm:gap-2 sm:px-3 sm:py-2 sm:text-sm md:px-4 md:py-2.5 md:text-base lg:px-5 lg:py-3"
+          className="font-nunito flex items-center gap-1 rounded-full border border-[#B388EB]/20 bg-[#E9DBFC]/35 px-2 py-1.5 text-xs font-normal text-[#242424] transition-colors hover:bg-[#E9DBFC]/55 sm:gap-2 sm:px-3 sm:py-2 sm:text-sm md:px-4 md:py-2.5 md:text-base lg:px-5 lg:py-3"
           href="#account-actions"
         >
           <svg className="h-4 w-4 md:h-5 md:w-5" xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 16 16">

@@ -35,7 +35,19 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const vehicles = [
+type Vehicle = {
+  name: string;
+  make: string;
+  model: string;
+  color: string;
+  year: number;
+  mileage: string;
+  price: string;
+  image: string;
+  alternateImage: string;
+};
+
+const usedVehicles: Vehicle[] = [
   {
     name: "Royal Enfield Classic 350",
     make: "Royal Enfield",
@@ -194,6 +206,87 @@ const vehicles = [
   },
 ];
 
+const newEvVehicles: Vehicle[] = [
+  {
+    name: "Ather 450X",
+    make: "Ather",
+    model: "450X",
+    color: "White",
+    year: 2025,
+    mileage: "New",
+    price: "₹1,46,000",
+    image:
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "TVS iQube",
+    make: "TVS",
+    model: "iQube",
+    color: "White",
+    year: 2025,
+    mileage: "New",
+    price: "₹1,18,000",
+    image:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&auto=format&fit=crop",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "Bajaj Chetak",
+    make: "Bajaj",
+    model: "Chetak",
+    color: "Blue",
+    year: 2025,
+    mileage: "New",
+    price: "₹1,22,000",
+    image:
+      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "Vida V2",
+    make: "Hero",
+    model: "Vida V2",
+    color: "Red",
+    year: 2025,
+    mileage: "New",
+    price: "₹96,000",
+    image:
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop&sat=-15",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "Ola S1 Pro",
+    make: "Ola Electric",
+    model: "S1 Pro",
+    color: "Green",
+    year: 2025,
+    mileage: "New",
+    price: "₹1,35,000",
+    image:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&auto=format&fit=crop&sat=-20",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop&hue=20",
+  },
+  {
+    name: "Revolt RV400",
+    make: "Revolt",
+    model: "RV400",
+    color: "Black",
+    year: 2025,
+    mileage: "New",
+    price: "₹1,40,000",
+    image:
+      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop&sat=-25",
+    alternateImage:
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop",
+  },
+];
+
 const selectOperators: FilterOperator[] = [
   { value: "is", label: "is" },
 ];
@@ -207,64 +300,82 @@ const colorSwatches: Record<string, string> = {
   White: "#f8fafc",
 };
 
-const vehicleFilterFields: FilterField[] = [
-  {
-    id: "make",
-    label: "Company",
-    icon: <Building2 aria-hidden="true" />,
-    type: "select",
-    operators: selectOperators,
-    defaultOperator: "is",
-    options: [...new Set(vehicles.map((vehicle) => vehicle.make))]
-      .sort()
-      .map((make) => ({ value: make, label: make })),
-  },
-  {
-    id: "model",
-    label: "Model",
-    icon: <Bike aria-hidden="true" />,
-    type: "select",
-    operators: selectOperators,
-    defaultOperator: "is",
-    options: [...new Set(vehicles.map((vehicle) => vehicle.model))]
-      .sort()
-      .map((model) => ({ value: model, label: model })),
-  },
-  {
-    id: "year",
-    label: "Year",
-    icon: <CalendarDays aria-hidden="true" />,
-    type: "select",
-    operators: selectOperators,
-    defaultOperator: "is",
-    options: [...new Set(vehicles.map((vehicle) => vehicle.year))]
-      .sort((first, second) => second - first)
-      .map((year) => ({ value: String(year), label: String(year) })),
-  },
-  {
-    id: "color",
-    label: "Color",
-    icon: <Palette aria-hidden="true" />,
-    type: "select",
-    operators: selectOperators,
-    defaultOperator: "is",
-    options: [...new Set(vehicles.map((vehicle) => vehicle.color))]
-      .sort()
-      .map((color) => ({
-        value: color,
-        label: color,
-        icon: (
-          <span
-            aria-hidden="true"
-            className="size-3 rounded-full border border-black/20"
-            style={{ backgroundColor: colorSwatches[color] }}
-          />
-        ),
-      })),
-  },
-];
+function createVehicleFilterFields(vehicles: Vehicle[]): FilterField[] {
+  return [
+    {
+      id: "make",
+      label: "Company",
+      icon: <Building2 aria-hidden="true" />,
+      type: "select",
+      operators: selectOperators,
+      defaultOperator: "is",
+      options: [...new Set(vehicles.map((vehicle) => vehicle.make))]
+        .sort()
+        .map((make) => ({ value: make, label: make })),
+    },
+    {
+      id: "model",
+      label: "Model",
+      icon: <Bike aria-hidden="true" />,
+      type: "select",
+      operators: selectOperators,
+      defaultOperator: "is",
+      options: [...new Set(vehicles.map((vehicle) => vehicle.model))]
+        .sort()
+        .map((model) => ({ value: model, label: model })),
+    },
+    {
+      id: "year",
+      label: "Year",
+      icon: <CalendarDays aria-hidden="true" />,
+      type: "select",
+      operators: selectOperators,
+      defaultOperator: "is",
+      options: [...new Set(vehicles.map((vehicle) => vehicle.year))]
+        .sort((first, second) => second - first)
+        .map((year) => ({ value: String(year), label: String(year) })),
+    },
+    {
+      id: "color",
+      label: "Color",
+      icon: <Palette aria-hidden="true" />,
+      type: "select",
+      operators: selectOperators,
+      defaultOperator: "is",
+      options: [...new Set(vehicles.map((vehicle) => vehicle.color))]
+        .sort()
+        .map((color) => ({
+          value: color,
+          label: color,
+          icon: (
+            <span
+              aria-hidden="true"
+              className="size-3 rounded-full border border-black/20"
+              style={{ backgroundColor: colorSwatches[color] }}
+            />
+          ),
+        })),
+    },
+  ];
+}
 
-export default function VehicleListings() {
+type VehicleListingsProps = {
+  inventory: "used" | "new-ev";
+};
+
+export default function VehicleListings({ inventory }: VehicleListingsProps) {
+  const vehicles = inventory === "new-ev" ? newEvVehicles : usedVehicles;
+  const headingId =
+    inventory === "new-ev" ? "new-ev-heading" : "vehicles-heading";
+  const heading =
+    inventory === "new-ev"
+      ? "Explore new electric bikes"
+      : "Explore used motorbikes";
+  const description =
+    inventory === "new-ev"
+      ? "Find your next electric ride by company, model, year, or color."
+      : "Find your next pre-owned ride by company, model, year, or color.";
+  const vehicleFilterFields = createVehicleFilterFields(vehicles);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterQuery, setFilterQuery] = useState<FilterQuery>(() =>
@@ -311,17 +422,15 @@ export default function VehicleListings() {
   const hasActiveFilters = Boolean(searchTerm || filterQuery.rules.length);
 
   return (
-    <section aria-labelledby="vehicles-heading">
+    <section aria-labelledby={headingId}>
       <div className="mb-5">
         <h2
-          id="vehicles-heading"
+          id={headingId}
           className="text-2xl font-semibold tracking-tight text-[#18210e] sm:text-3xl"
         >
-          Explore used motorbikes
+          {heading}
         </h2>
-        <p className="mt-1 text-sm text-[#687064]">
-          Find your next pre-owned ride by company, model, year, or color.
-        </p>
+        <p className="mt-1 text-sm text-[#687064]">{description}</p>
       </div>
 
       <div
@@ -352,8 +461,12 @@ export default function VehicleListings() {
             type="search"
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Search model or company for used bikes"
-            className="h-12 w-full rounded-xl border border-white/95 bg-white/80 pl-11 pr-4 text-sm text-[#20251c] shadow-[0_6px_18px_rgba(31,41,55,0.12),inset_0_1px_1px_rgba(255,255,255,1)] outline-none backdrop-blur-xl transition-shadow placeholder:text-[#70786d] focus-visible:ring-2 focus-visible:ring-slate-400/60"
+            placeholder={
+              inventory === "new-ev"
+                ? "Search model or company for new electric bikes"
+                : "Search model or company for used bikes"
+            }
+            className="h-12 w-full rounded-3xl border border-white/95 bg-white/80 pl-11 pr-4 text-sm text-[#20251c] shadow-[0_6px_18px_rgba(31,41,55,0.12),inset_0_1px_1px_rgba(255,255,255,1)] outline-none backdrop-blur-xl transition-shadow placeholder:text-[#70786d] focus-visible:ring-2 focus-visible:ring-slate-400/60"
           />
         </label>
         <Button
@@ -366,7 +479,7 @@ export default function VehicleListings() {
             setSearchTerm("");
             setFilterQuery(createFilterQuery());
           }}
-          className="h-11 w-full shrink-0 gap-2 rounded-xl border border-white/80 bg-white/70 px-4 text-[#20251c] shadow-[0_3px_12px_rgba(31,41,55,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl hover:bg-white/90 disabled:opacity-40 md:w-auto"
+          className="h-11 w-full shrink-0 gap-2 rounded-3xl border border-white/80 bg-white/70 px-4 text-[#20251c] shadow-[0_3px_12px_rgba(31,41,55,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl hover:bg-white/90 disabled:opacity-40 md:w-auto"
         >
           <X aria-hidden="true" className="size-4" />
           <span>Clear</span>
@@ -379,7 +492,10 @@ export default function VehicleListings() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div
+        id={`vehicle-listings-grid-${inventory}`}
+        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
         {filteredVehicles.map((vehicle) => {
           const isFavorite = favorites.includes(vehicle.name);
 
@@ -472,10 +588,47 @@ export default function VehicleListings() {
         })}
         {filteredVehicles.length === 0 && (
           <p className="col-span-full rounded-2xl border border-white/80 bg-slate-200/45 p-8 text-center text-sm text-[#687064] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)]">
-            No used motorbikes match those filters. Try clearing or adjusting
-            your search.
+            No {inventory === "new-ev" ? "new electric bikes" : "used motorbikes"}{" "}
+            match those filters. Try clearing or adjusting your search.
           </p>
         )}
+      </div>
+      <div className="mt-8 flex justify-center">
+        <button
+          type="button"
+          className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-300/75 bg-[#E9DBFC]/40 px-5 py-2.5 text-sm font-semibold text-[#34214f] shadow-[0_10px_28px_rgba(24,33,14,0.12),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(148,163,184,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-2xl transition duration-200 hover:-translate-y-0.5 hover:bg-[#E9DBFC]/65 hover:shadow-[0_14px_32px_rgba(94,58,138,0.16),inset_0_1px_1px_rgba(255,255,255,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B388EB] motion-reduce:transition-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(135deg, rgba(255,255,255,0.86), rgba(233,219,252,0.5)), radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.95), transparent 58%)",
+          }}
+        >
+          <span className="grid size-8 place-items-center rounded-full border border-white/80 bg-gradient-to-br from-[#E9DBFC] to-[#B388EB] text-[#34214f] shadow-[0_3px_8px_rgba(94,58,138,0.2),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
+            <svg
+              aria-hidden="true"
+              className="size-5"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path d="M0 0h24v24H0z" fill="none" />
+              <g fill="none">
+                <path
+                  fill="currentColor"
+                  fillOpacity=".2"
+                  d="M6 7a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2M6 13a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2M6 19a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2m6 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2"
+                />
+                <path
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M5 6a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0M5 12a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0M5 18a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0"
+                />
+              </g>
+            </svg>
+          </span>
+          See more
+        </button>
       </div>
     </section>
   );

@@ -90,7 +90,7 @@ export default function VehicleFinder() {
               <span className="rounded-full bg-[#f7f8f5] px-2.5 py-1">
                 ₹0
               </span>
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-800">
+              <span className="rounded-full bg-[#E9DBFC] px-2.5 py-1 text-[#34214f]">
                 ₹3 lakh
               </span>
             </div>
