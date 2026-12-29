@@ -2,47 +2,7 @@ import Image from "next/image";
 import SiteHeader from "../HomeComponents/site-header";
 import VehicleFinder from "../HomeComponents/vehicle-finder";
 import VehicleListings from "../HomeComponents/vehicle-listings";
-import FlexCarousel from "../components/FlexCarousel";
 import { ArrowRight, ShieldCheck, ShoppingCart, Tag, Zap } from "lucide-react";
-
-const featuredVehicles = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&auto=format&fit=crop",
-    title: "Royal Enfield Classic 350",
-    description: "Timeless design, ready for your next ride.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop",
-    title: "Honda H'ness CB350",
-    description: "Comfortable cruising with classic character.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop",
-    title: "Yamaha MT-15",
-    description: "A nimble street bike for every day.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&auto=format&fit=crop&sat=-20",
-    title: "TVS Apache RTR 160",
-    description: "Sporty performance made for the city.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1558980394-0c9b3d2c7a8d?w=900&q=85&auto=format&fit=crop&hue=20",
-    title: "KTM Duke 200",
-    description: "Sharp handling with an unmistakable stance.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=85&auto=format&fit=crop&sat=-35",
-    title: "Bajaj Pulsar N160",
-    description: "A confident ride with everyday practicality.",
-  },
-];
 
 export default function Home() {
   return (
@@ -50,10 +10,13 @@ export default function Home() {
       <SiteHeader />
       <main className="bg-white">
         <div className="mx-auto max-w-[1500px] space-y-12 px-5 py-8 sm:px-8 lg:px-8">
-          <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(420px,0.7fr)_minmax(0,1.3fr)] lg:gap-10">
+          <section
+            className="relative grid grid-cols-1 items-center gap-8 rounded-[2rem] bg-cover bg-center p-5 lg:grid-cols-[minmax(420px,0.7fr)_minmax(0,1.3fr)] lg:gap-10 sm:p-8"
+            style={{ backgroundImage: "url('/home.jpg')" }}
+          >
             <VehicleFinder />
             <div className="hidden min-w-0 flex-col gap-4 sm:flex">
-              <div className="flex justify-center gap-3">
+              <div className="absolute right-9 -top-9 z-10 flex w-fit max-w-full items-center justify-center gap-3 rounded-[2rem] bg-white px-6 py-3 sm:right-11 sm:-top-8 sm:px-8">
                 <a
                   className="font-[family-name:var(--font-inter)] inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/85 bg-gradient-to-br from-[#E9DBFC] via-[#E9DBFC] to-[#B388EB] px-6 text-base font-semibold text-[#34214f] shadow-[0_8px_20px_rgba(179,136,235,0.28),inset_0_2px_2px_rgba(255,255,255,0.9),inset_0_-2px_3px_rgba(94,58,138,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(179,136,235,0.38),inset_0_2px_2px_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B388EB]"
                   href="#vehicles-heading"
@@ -79,15 +42,15 @@ export default function Home() {
                   </span>
                 </a>
               </div>
-              <FlexCarousel
-                items={featuredVehicles.map(({ image, title, description }) => ({
-                  src: image,
-                  title,
-                  subtitle: description,
-                }))}
-                cardHeight={0.65}
-                className="h-[360px] w-full rounded-2xl sm:h-[420px] xl:h-[480px]"
-              />
+              <div className="flex min-h-[360px] flex-col justify-end rounded-2xl px-6 pb-16 sm:min-h-[420px] xl:min-h-[480px]">
+                <h2 className="max-w-xl text-4xl font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-5xl xl:text-6xl">
+                  Find the bike that fits your journey
+                </h2>
+                <p className="mt-4 max-w-lg text-base leading-7 text-white/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+                  Explore trusted used motorcycles and the latest electric bikes,
+                  all in one place.
+                </p>
+              </div>
             </div>
           </section>
           <VehicleListings inventory="used" />
