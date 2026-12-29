@@ -422,24 +422,31 @@ export default function VehicleListings({ inventory }: VehicleListingsProps) {
   const hasActiveFilters = Boolean(searchTerm || filterQuery.rules.length);
 
   return (
-    <section aria-labelledby={headingId}>
+    <section
+      aria-labelledby={headingId}
+      className={`rounded-[2rem] p-5 sm:p-8 ${
+        inventory === "used" ? "bg-[#f8efff]" : "bg-[#f6faec]"
+      }`}
+    >
       <div className="mb-5">
         <h2
           id={headingId}
-          className="text-2xl font-semibold tracking-tight text-[#18210e] sm:text-3xl"
+          className={`text-2xl font-semibold tracking-tight sm:text-3xl ${
+            inventory === "used" ? "text-black" : "text-[#18210e]"
+          }`}
         >
           {heading}
         </h2>
-        <p className="mt-1 text-sm text-[#687064]">{description}</p>
+        <p
+          className={`mt-1 text-sm ${
+            inventory === "used" ? "text-black" : "text-[#687064]"
+          }`}
+        >
+          {description}
+        </p>
       </div>
 
-      <div
-        className="relative isolate mb-6 flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/85 bg-slate-200/50 p-4 shadow-[0_14px_38px_rgba(31,41,55,0.16),inset_0_1px_1px_rgba(255,255,255,1),inset_0_-1px_2px_rgba(148,163,184,0.18)] ring-1 ring-inset ring-white/60 backdrop-blur-2xl md:flex-row md:items-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(180deg, rgba(255,255,255,0.82), rgba(226,232,240,0.42)), radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.98), transparent 58%), radial-gradient(circle at 100% 100%, rgba(148,163,184,0.2), transparent 38%)",
-        }}
-      >
+      <div className="relative mb-6 flex flex-col gap-3 md:flex-row md:items-center">
         <label className="relative min-w-0 flex-1">
           <span className="sr-only">Search company or model</span>
           <svg
@@ -466,7 +473,11 @@ export default function VehicleListings({ inventory }: VehicleListingsProps) {
                 ? "Search model or company for new electric bikes"
                 : "Search model or company for used bikes"
             }
-            className="h-12 w-full rounded-3xl border border-white/95 bg-white/80 pl-11 pr-4 text-sm text-[#20251c] shadow-[0_6px_18px_rgba(31,41,55,0.12),inset_0_1px_1px_rgba(255,255,255,1)] outline-none backdrop-blur-xl transition-shadow placeholder:text-[#70786d] focus-visible:ring-2 focus-visible:ring-slate-400/60"
+            className="h-12 w-full rounded-3xl border border-white/80 bg-slate-200/55 pl-11 pr-4 text-sm text-[#20251c] shadow-[0_4px_16px_rgba(31,41,55,0.1),inset_0_1px_1px_rgba(255,255,255,0.95)] outline-none backdrop-blur-xl transition-shadow placeholder:text-[#70786d] focus-visible:ring-2 focus-visible:ring-slate-400/60"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.36)), radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.9), transparent 58%)",
+            }}
           />
         </label>
         <Button
@@ -479,7 +490,11 @@ export default function VehicleListings({ inventory }: VehicleListingsProps) {
             setSearchTerm("");
             setFilterQuery(createFilterQuery());
           }}
-          className="h-11 w-full shrink-0 gap-2 rounded-3xl border border-white/80 bg-white/70 px-4 text-[#20251c] shadow-[0_3px_12px_rgba(31,41,55,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl hover:bg-white/90 disabled:opacity-40 md:w-auto"
+          className="h-11 w-full shrink-0 gap-2 rounded-3xl border border-white/80 bg-slate-200/55 px-4 text-[#20251c] shadow-[0_4px_16px_rgba(31,41,55,0.1),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl hover:bg-white/90 disabled:opacity-40 md:w-auto"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.36)), radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.9), transparent 58%)",
+          }}
         >
           <X aria-hidden="true" className="size-4" />
           <span>Clear</span>
@@ -596,13 +611,25 @@ export default function VehicleListings({ inventory }: VehicleListingsProps) {
       <div className="mt-8 flex justify-center">
         <button
           type="button"
-          className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-300/75 bg-[#E9DBFC]/40 px-5 py-2.5 text-sm font-semibold text-[#34214f] shadow-[0_10px_28px_rgba(24,33,14,0.12),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(148,163,184,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-2xl transition duration-200 hover:-translate-y-0.5 hover:bg-[#E9DBFC]/65 hover:shadow-[0_14px_32px_rgba(94,58,138,0.16),inset_0_1px_1px_rgba(255,255,255,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B388EB] motion-reduce:transition-none"
+          className={`group inline-flex min-h-12 items-center gap-3 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-[0_10px_28px_rgba(24,33,14,0.12),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(148,163,184,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-2xl transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
+            inventory === "new-ev"
+              ? "border-slate-300/75 bg-[#d6ff72] text-[#18210e] hover:bg-[#c5f04f] hover:shadow-[0_14px_32px_rgba(64,150,0,0.2)] focus-visible:outline-[#7cae00]"
+              : "border-slate-300/75 bg-[#E9DBFC]/40 text-[#34214f] hover:bg-[#E9DBFC]/65 hover:shadow-[0_14px_32px_rgba(94,58,138,0.16),inset_0_1px_1px_rgba(255,255,255,1)] focus-visible:outline-[#B388EB]"
+          }`}
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgba(255,255,255,0.86), rgba(233,219,252,0.5)), radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.95), transparent 58%)",
+              inventory === "new-ev"
+                ? "linear-gradient(135deg, rgba(255,255,255,0.86), rgba(214,255,114,0.5)), radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.95), transparent 58%)"
+                : "linear-gradient(135deg, rgba(255,255,255,0.86), rgba(233,219,252,0.5)), radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.95), transparent 58%)",
           }}
         >
-          <span className="grid size-8 place-items-center rounded-full border border-white/80 bg-gradient-to-br from-[#E9DBFC] to-[#B388EB] text-[#34214f] shadow-[0_3px_8px_rgba(94,58,138,0.2),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
+          <span
+            className={`grid size-8 place-items-center rounded-full border border-white/80 shadow-[0_3px_8px_rgba(94,58,138,0.2),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none ${
+              inventory === "new-ev"
+                ? "bg-[#d6ff72] text-[#4f7400]"
+                : "bg-gradient-to-br from-[#E9DBFC] to-[#B388EB] text-[#34214f]"
+            }`}
+          >
             <svg
               aria-hidden="true"
               className="size-5"
