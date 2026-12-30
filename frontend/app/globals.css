@@ -61,6 +61,15 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
+@keyframes brand-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333333%);
+  }
+}
+
 .font-nunito {
   font-family: "Nunito", var(--font-inter), sans-serif;
 }

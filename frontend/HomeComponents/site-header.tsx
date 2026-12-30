@@ -1,7 +1,16 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Bike, Home, Info, ShoppingCart, Tag, Wrench, Zap } from "lucide-react";
+import {
+  Bike,
+  ChevronDown,
+  Home,
+  MapPin,
+  ShoppingCart,
+  Tag,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import Logo from "./logo";
 import PillNav from "../components/PillNav";
 
@@ -11,8 +20,38 @@ export default function SiteHeader() {
   return (
     <div className="relative z-10 bg-white">
       <header className="flex min-h-[82px] flex-wrap items-center gap-x-1 gap-y-3 px-6 py-4 sm:gap-x-4 sm:px-[6vw] xl:flex-nowrap xl:px-[4vw] 2xl:px-[6vw]">
-        <div className="ml-8 sm:ml-0 sm:max-[769px]:ml-4">
+        <div className="ml-8 flex flex-wrap items-center gap-3 sm:ml-0 sm:max-[769px]:ml-4">
           <Logo />
+          <label className="inline-flex items-center gap-2 rounded-2xl border border-white/70 bg-white/35 px-2.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_6px_18px_-12px_rgba(24,24,27,0.38)] backdrop-blur-2xl transition duration-200 hover:border-white/90 hover:bg-white/45 focus-within:ring-2 focus-within:ring-[#B388EB]/35 sm:gap-2.5 sm:px-3 sm:py-2">
+            <span className="shrink-0 text-[#68468f]">
+              <MapPin aria-hidden="true" className="size-4" />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="relative mt-0.5">
+                <span className="sr-only">Select your city</span>
+                <select
+                  aria-label="Select your city"
+                  defaultValue=""
+                  className="max-w-[108px] cursor-pointer appearance-none bg-transparent pr-5 text-xs font-semibold text-[#18181b] outline-none sm:max-w-none sm:text-sm"
+                >
+                  <option value="" disabled>
+                    Select city
+                  </option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Kolkata">Kolkata</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Pune">Pune</option>
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-1/2 size-3.5 -translate-y-1/2 text-[#18181b]/55"
+                />
+              </span>
+            </span>
+          </label>
         </div>
 
       <PillNav
@@ -21,7 +60,6 @@ export default function SiteHeader() {
           { label: "Home", href: "/", icon: <Home aria-hidden="true" /> },
           { label: "New EV", href: "#new-ev-heading", icon: <Zap aria-hidden="true" /> },
           { label: "Used Vehicles", href: "#vehicles-heading", icon: <Bike aria-hidden="true" /> },
-          { label: "About", href: "#about", icon: <Info aria-hidden="true" /> },
           { label: "Services", href: "#services", icon: <Wrench aria-hidden="true" /> },
         ]}
         activeHref={pathname || "/"}
@@ -32,18 +70,28 @@ export default function SiteHeader() {
         layout="split"
         surface="none"
         size="sm"
-        highlightColor="#000000"
-        bounce={0.3}
+        highlightColor="#17181a"
+        highlightTextColor="#ffffff"
+        bounce={0.16}
         stretch={0.5}
         collapse="tablet"
         intro
         ariaLabel="Main navigation"
         style={{
-          "--pn-item-gap": "6px",
+          "--pn-item-gap": "4px",
+          "--pn-x": "14px",
+          "--pn-text": "rgba(39, 39, 42, 0.68)",
+          "--pn-strong": "#18181b",
           "--pn-tile":
-            "linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.96) 18%, rgba(255,255,255,0.68) 48%, rgba(226,232,240,0.82) 100%), radial-gradient(ellipse at 50% -20%, rgba(255,255,255,1) 0%, rgba(255,255,255,0.78) 32%, transparent 68%), linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.3) 38%, transparent 62%)",
+            "linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(250,250,252,0.96) 42%, rgba(236,238,242,0.94) 100%)",
           "--pn-tile-rim":
-            "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.9), inset 0 -2px 3px rgba(148,163,184,0.22), 0 6px 12px -4px rgba(31,41,55,0.22)",
+            "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(24,24,27,0.08), inset 0 -2px 3px rgba(148,163,184,0.16), 0 4px 9px -5px rgba(24,24,27,0.38)",
+          "--pn-pill":
+            "linear-gradient(180deg, rgba(82,82,86,1) 0%, rgba(42,42,46,1) 48%, rgba(24,24,27,1) 100%)",
+          "--pn-pill-shadow":
+            "inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.28), 0 5px 12px -7px rgba(24,24,27,0.7)",
+          "--pn-dot": "#18181b",
+          "--pn-ring": "rgba(24,24,27,0.42)",
         }}
       />
 

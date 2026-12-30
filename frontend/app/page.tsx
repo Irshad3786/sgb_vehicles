@@ -2,7 +2,8 @@ import Image from "next/image";
 import SiteHeader from "../HomeComponents/site-header";
 import VehicleFinder from "../HomeComponents/vehicle-finder";
 import VehicleListings from "../HomeComponents/vehicle-listings";
-import { ArrowRight, ShieldCheck, ShoppingCart, Tag, Zap } from "lucide-react";
+import BrandStrip from "../HomeComponents/brand-strip";
+import { ArrowRight, Heart, ShieldCheck, ShoppingCart, Tag, Zap } from "lucide-react";
 
 export default function Home() {
   return (
@@ -81,9 +82,13 @@ export default function Home() {
               <div className="mb-7 max-w-2xl">
                 <h2
                   id="ride-options-heading"
-                  className="text-2xl font-semibold tracking-tight sm:text-3xl"
+                  className="flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl"
                 >
                   Find a ride you’ll love
+                  <Heart
+                    aria-hidden="true"
+                    className="size-6 shrink-0 fill-[#ff4d6d] text-[#ff4d6d] drop-shadow-[0_2px_8px_rgba(255,77,109,0.35)] sm:size-7"
+                  />
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-white/65 sm:text-base">
                   Explore quality-focused options, thoughtful details, and clear
@@ -137,6 +142,60 @@ export default function Home() {
                     className="size-5 shrink-0 text-[#E9DBFC] transition-transform duration-300 group-hover:translate-x-1"
                   />
                 </a>
+              </div>
+            </div>
+          </section>
+          <BrandStrip />
+          <section
+            aria-labelledby="ownership-benefits-heading"
+            className="px-5 py-8 sm:px-8 sm:py-10 lg:px-10"
+          >
+            <div>
+              <div className="mb-7 max-w-2xl">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#68468f]">
+                  The SGB difference
+                </p>
+                <h2
+                  id="ownership-benefits-heading"
+                  className="text-2xl font-bold tracking-tight text-[#18181b] sm:text-3xl"
+                >
+                  More confidence in every ride
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-[#18181b]/60 sm:text-base">
+                  From choosing your bike to making it yours, we make the
+                  important steps easier.
+                </p>
+              </div>
+              <div className="grid gap-4 md:grid-cols-3">
+                {[
+                  {
+                    image: "/easy-finance.svg",
+                    alt: "Illustration representing easy vehicle finance",
+                  },
+                  {
+                    image: "/easy-ownership-transfer.svg",
+                    alt: "Illustration representing easy ownership transfer",
+                  },
+                  {
+                    image: "/good-condition-bikes (1).svg",
+                    alt: "Illustration representing motorcycles in good condition",
+                  },
+                ].map(benefit => (
+                  <article
+                    key={benefit.image}
+                    className="flex items-center justify-center p-2"
+                  >
+                    <div className="flex h-48 w-full items-center justify-center sm:h-56">
+                      <Image
+                        src={benefit.image}
+                        alt={benefit.alt}
+                        width={300}
+                        height={100}
+                        className="h-full w-full scale-110 object-contain mix-blend-multiply"
+                      />
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </section>
