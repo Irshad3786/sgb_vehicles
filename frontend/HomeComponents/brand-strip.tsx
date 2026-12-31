@@ -5,12 +5,16 @@ const brands = [
   { name: "Honda", logo: "/Honda_Motorcycle_and_Scooter_India-Logo.wine.png" },
   { name: "Yamaha", logo: "/Yamaha_Motor_Company-Logo.wine.png" },
   { name: "TVS", logo: "/TVS_Motor_Company-Logo.wine.png" },
+  { name: "Bajaj", logo: "/Bajaj_logo_PNG1.png" },
   { name: "KTM", logo: "/KTM-Logo.png" },
   { name: "Kawasaki", logo: "/Kawasaki_Heavy_Industries-Logo.wine.png" },
   { name: "Triumph", logo: "/Triumph-Logo.png" },
+  { name: "Suzuki", logo: "/Suzuki_Motorcycle_India_Limited-Logo.wine.png" },
   { name: "Vespa", logo: "/Vespa-Logo.wine.png" },
   { name: "Aprilia", logo: "/Aprilia-Logo-700x394.png" },
   { name: "Harley-Davidson", logo: "/Harley-Davidson-Motorcycles-Logo.png" },
+  { name: "Jawa", logo: "/pngaaa.com-818801.png" },
+  { name: "Hero", logo: "/PngItem_124765.png" },
 ];
 
 export default function BrandStrip() {

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724">
+  <defs>
+    <filter id="remove-light-background" color-interpolation-filters="sRGB">
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 2.1"
+        result="keyed"
+      />
+      <feComposite in="keyed" in2="SourceGraphic" operator="in" />
+    </filter>
+  </defs>
+  <image
+    href="/good-condition-bikes (1).svg"
+    width="2172"
+    height="724"
+    filter="url(#remove-light-background)"
+  />
+</svg>

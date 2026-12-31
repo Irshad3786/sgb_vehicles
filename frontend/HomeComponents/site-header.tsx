@@ -18,7 +18,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <div className="relative z-10 bg-white">
+    <div className="relative z-10 bg-white" id="top">
       <header className="flex min-h-[82px] flex-wrap items-center gap-x-1 gap-y-3 px-6 py-4 sm:gap-x-4 sm:px-[6vw] xl:flex-nowrap xl:px-[4vw] 2xl:px-[6vw]">
         <div className="ml-8 flex flex-wrap items-center gap-3 sm:ml-0 sm:max-[769px]:ml-4">
           <Logo />

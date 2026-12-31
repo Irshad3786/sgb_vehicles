@@ -3,6 +3,7 @@ import SiteHeader from "../HomeComponents/site-header";
 import VehicleFinder from "../HomeComponents/vehicle-finder";
 import VehicleListings from "../HomeComponents/vehicle-listings";
 import BrandStrip from "../HomeComponents/brand-strip";
+import SiteFooter from "../HomeComponents/site-footer";
 import { ArrowRight, Heart, ShieldCheck, ShoppingCart, Tag, Zap } from "lucide-react";
 
 export default function Home() {
@@ -17,9 +18,9 @@ export default function Home() {
           >
             <VehicleFinder />
             <div className="hidden min-w-0 flex-col gap-4 sm:flex">
-              <div className="absolute right-9 -top-9 z-10 flex w-fit max-w-full items-center justify-center gap-3 rounded-[2rem] bg-white px-6 py-3 sm:right-11 sm:-top-8 sm:px-8">
+              <div className="absolute right-9 -top-9 z-10 flex w-fit max-w-full items-center justify-center gap-3 rounded-[2rem] border border-white/55 bg-white/10 px-6 py-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_8px_24px_rgba(15,23,42,0.12)] backdrop-blur-xl sm:right-11 sm:-top-8 sm:px-8">
                 <a
-                  className="font-[family-name:var(--font-inter)] inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/85 bg-gradient-to-br from-[#E9DBFC] via-[#E9DBFC] to-[#B388EB] px-6 text-base font-semibold text-[#34214f] shadow-[0_8px_20px_rgba(179,136,235,0.28),inset_0_2px_2px_rgba(255,255,255,0.9),inset_0_-2px_3px_rgba(94,58,138,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(179,136,235,0.38),inset_0_2px_2px_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B388EB]"
+                  className="font-[family-name:var(--font-inter)] inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/95 bg-gradient-to-br from-[#E9DBFC]/85 via-[#E9DBFC]/80 to-[#B388EB]/85 px-6 text-base font-semibold text-[#34214f] shadow-[0_8px_20px_rgba(179,136,235,0.28),inset_0_2px_2px_rgba(255,255,255,0.9),inset_0_-2px_3px_rgba(94,58,138,0.16)] ring-1 ring-inset ring-white/55 backdrop-blur-md saturate-150 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(179,136,235,0.38),inset_0_2px_2px_rgba(255,255,255,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B388EB]"
                   href="#vehicles-heading"
                 >
                   <ShoppingCart
@@ -31,7 +32,7 @@ export default function Home() {
                   </span>
                 </a>
                 <a
-                  className="font-[family-name:var(--font-inter)] inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/80 bg-gradient-to-br from-[#d6ff72] via-[#b0ff1c] to-[#40ff00] px-6 text-base font-semibold text-[#18210e] shadow-[0_8px_20px_rgba(64,255,0,0.24),inset_0_2px_2px_rgba(255,255,255,0.8),inset_0_-2px_3px_rgba(64,150,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(64,255,0,0.32),inset_0_2px_2px_rgba(255,255,255,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40ff00]"
+                  className="font-[family-name:var(--font-inter)] inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/95 bg-gradient-to-br from-[#d6ff72]/85 via-[#b0ff1c]/80 to-[#40ff00]/85 px-6 text-base font-semibold text-[#18210e] shadow-[0_8px_20px_rgba(64,255,0,0.24),inset_0_2px_2px_rgba(255,255,255,0.8),inset_0_-2px_3px_rgba(64,150,0,0.18)] ring-1 ring-inset ring-white/55 backdrop-blur-md saturate-150 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(64,255,0,0.32),inset_0_2px_2px_rgba(255,255,255,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40ff00]"
                   href="#account-actions"
                 >
                   <Tag
@@ -148,7 +149,7 @@ export default function Home() {
           <BrandStrip />
           <section
             aria-labelledby="ownership-benefits-heading"
-            className="px-5 py-8 sm:px-8 sm:py-10 lg:px-10"
+            className="rounded-[2rem] border border-[#eee6f6] bg-gradient-to-br from-[#faf7ff] via-white to-[#f6f1fb] px-5 py-8 sm:px-8 sm:py-10 lg:px-10"
           >
             <div>
               <div className="mb-7 max-w-2xl">
@@ -166,7 +167,7 @@ export default function Home() {
                   important steps easier.
                 </p>
               </div>
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-8 md:grid-cols-3">
                 {[
                   {
                     image: "/easy-finance.svg",
@@ -183,15 +184,15 @@ export default function Home() {
                 ].map(benefit => (
                   <article
                     key={benefit.image}
-                    className="flex items-center justify-center p-2"
+                    className="overflow-hidden rounded-3xl  "
                   >
-                    <div className="flex h-48 w-full items-center justify-center sm:h-56">
+                    <div className="flex h-48 w-full items-center justify-center rounded-2xl  sm:h-56">
                       <Image
                         src={benefit.image}
                         alt={benefit.alt}
                         width={300}
                         height={100}
-                        className="h-full w-full scale-110 object-contain mix-blend-multiply"
+                        className="h-full w-full scale-105 object-contain mix-blend-multiply"
                       />
                     </div>
                   </article>
@@ -201,6 +202,7 @@ export default function Home() {
           </section>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }
